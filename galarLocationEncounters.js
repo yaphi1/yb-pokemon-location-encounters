@@ -25,7 +25,7 @@ const pokemonByLocation = {
 On each location page, the data rows are in  `<tr>`  elements.
 The pokemon names are in elements with the selector `.ent-name`.
 If a given row has an element with `.cell-loc-game-Sw8`, then `'sw'` can be added to the games array for that row.
-f a given row has an element with `.cell-loc-game-Sh8`, then `'sh'` can be added to the games array for that row.
+If a given row has an element with `.cell-loc-game-Sh8`, then `'sh'` can be added to the games array for that row.
 */
 const pokemonByLocation = {
   "Route 1": [
