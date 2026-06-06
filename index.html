@@ -6,22 +6,9 @@
   <title>Pokemon Location Spinner</title>
 </head>
 <body>
-  <script src="pokeapi.js"></script>
+  <div id="output"></div>
+  <script src="galarLocationEncounters.js"></script>
   <script>
-    (async () => {
-      console.log("Fetching Pokémon data… this may take a moment.");
-      const pokemon = await getPokemonByGameAndLocation();
-
-      // Print a summary
-      for (const [version, locations] of Object.entries(pokemon)) {
-        console.log(`\n=== ${version.toUpperCase()} ===`);
-        for (const [location, mons] of Object.entries(locations)) {
-          console.log(`  ${location}: ${mons.join(", ")}`);
-        }
-      }
-
-      window.pokemon = pokemon;
-    })();
   </script>
 </body>
 </html>
