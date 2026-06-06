@@ -9,6 +9,26 @@
   <div id="output"></div>
   <script src="galarLocationEncounters.js"></script>
   <script>
+    const outputContainer = document.getElementById('output');
+
+    Object.keys(pokemonByLocation).forEach(location => {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = location;
+      details.appendChild(summary);
+
+      const ul = document.createElement('ul');
+      const list = pokemonByLocation[location] || [];
+      list.forEach(pokemon => {
+        const li = document.createElement('li');
+        const games = pokemon.games && pokemon.games.length ? ` (${pokemon.games.join(', ')})` : '';
+        li.textContent = pokemon.name + games;
+        ul.appendChild(li);
+      });
+
+      details.appendChild(ul);
+      outputContainer.appendChild(details);
+    });
   </script>
 </body>
 </html>
