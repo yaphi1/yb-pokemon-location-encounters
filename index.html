@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokemon Location Spinner</title>
+</head>
+<body>
+  <script src="pokeapi.js"></script>
+  <script>
+    (async () => {
+      console.log("Fetching Pokémon data… this may take a moment.");
+      const pokemon = await getPokemonByGameAndLocation();
+
+      // Print a summary
+      for (const [version, locations] of Object.entries(pokemon)) {
+        console.log(`\n=== ${version.toUpperCase()} ===`);
+        for (const [location, mons] of Object.entries(locations)) {
+          console.log(`  ${location}: ${mons.join(", ")}`);
+        }
+      }
+
+      window.pokemon = pokemon;
+    })();
+  </script>
+</body>
+</html>
