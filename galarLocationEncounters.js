@@ -13,8 +13,8 @@ Format the data in the following shape:
 ```
 const pokemonByLocation = {
   "Route 1": [
-    { name: 'Skwovet', games: ['sw', 'sh'] },
-    { name: 'Blipbug', games: ['sw', 'sh'] },
+    { name: 'Skwovet', games: ['sw', 'sh'], weatherTypes: ['Thunderstorm', 'Intense Sun'], encounterMethods: ['Walking', 'Shaking Trees'] },
+    { name: 'Blipbug', games: ['sw', 'sh'], weatherTypes: ['All Weather'], encounterMethods: ['Walking - Overworld'] },
   ],
   "Route 2": [
     ...
@@ -22,10 +22,14 @@ const pokemonByLocation = {
 };
 ```
 
-On each location page, the data rows are in  `<tr>`  elements.
-The pokemon names are in elements with the selector `.ent-name`.
-If a given row has an element with `.cell-loc-game-Sw8`, then `'sw'` can be added to the games array for that row.
-If a given row has an element with `.cell-loc-game-Sh8`, then `'sh'` can be added to the games array for that row.
+Context:
+- On each location page, the data rows are in  `<tr>`  elements.
+- The pokemon names are in elements with the selector `.ent-name`.
+- If a given row has an element with `.cell-loc-game-Sw8`, then `'sw'` can be added to the games array for that row.
+- If a given row has an element with `.cell-loc-game-Sh8`, then `'sh'` can be added to the games array for that row.
+- A pokemon should only appear once per location. If a pokemon is already present in a given location, add information in the `weatherTypes` and `encounterMethods` arrays in that pokemon's existing entry instead of making a new entry.
+- To get a weatherType for a given pokemon, start from the current `.ent-name` element and use `element.closest('tbody').querySelector('.cell-loc-status')`.
+- To get an encounterMethod for a given pokemon, start from the current `.ent-name` element and use `element.closest('.resp-scroll').previousElementSibling.previousElementSibling`.
 */
 const pokemonByLocation = {
   "Route 1": [
@@ -34,6 +38,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -41,6 +52,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -48,6 +65,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -55,6 +78,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -62,13 +91,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -76,6 +104,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -83,6 +117,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -90,6 +130,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -99,6 +145,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -106,18 +159,37 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Lotad",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Seedot",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -125,6 +197,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -132,6 +210,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -139,6 +223,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
       ]
     },
     {
@@ -146,6 +237,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -153,6 +250,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -160,6 +263,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -167,13 +274,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Super Rod",
+        "Walking - Overworld",
+        "Walking"
       ]
     },
     {
@@ -181,13 +289,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Rookidee",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -195,13 +302,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -209,6 +315,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -216,6 +328,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -223,53 +341,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lotad",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Seedot",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -277,34 +354,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nickit",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     }
   ],
@@ -314,6 +367,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -321,6 +380,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -328,6 +393,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -335,6 +406,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -342,6 +419,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -349,6 +432,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -356,6 +445,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -363,6 +456,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -370,6 +467,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -377,18 +480,36 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Vulpix",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Growlithe",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -396,6 +517,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -403,6 +530,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -410,6 +543,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -417,940 +556,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Trubbish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Route 4": [
-    {
-      "name": "Meowth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Milcery",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Joltik",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Budew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Electrike",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Meowth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Eevee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Eevee",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Route 6": [
-    {
-      "name": "Silicobra",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Heatmor",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Durant",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hippopotas",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Heatmor",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Durant",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hawlucha",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drednaw",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamask",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Helioptile",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Maractus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Trapinch",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Axew",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Trapinch",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Axew",
-      "games": [
-        "sh"
-      ]
-    }
-  ],
-  "Route 7": [
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Seismitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Seismitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Seismitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Seismitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Seismitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Seismitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Seismitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Seismitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Seismitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Perrserker",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Galvantula",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Thievul",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morpeko",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -1360,18 +571,36 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Lombre",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Nuzleaf",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -1379,18 +608,38 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Spritzee",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Swirlix",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -1398,6 +647,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -1405,6 +660,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -1412,6 +673,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -1419,6 +686,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -1426,6 +697,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -1433,6 +708,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -1440,6 +719,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -1447,30 +730,25 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Swirlix",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Minccino",
       "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
+        "sh",
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -1478,6 +756,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -1485,1133 +769,47 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Farfetch'd",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
-  "Route 9": [
-    {
-      "name": "Cramorant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Octillery",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kingler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Octillery",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wishiwashi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pyukumuku",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gastrodon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Pyukumuku",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cramorant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gastrodon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailord",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lapras",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Octillery",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barbaracle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Toxapex",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Barbaracle",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Toxapex",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dhelmise",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Perrserker",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Thievul",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morpeko",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dhelmise",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Toxapex",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dhelmise",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dhelmise",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dhelmise",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dhelmise",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dhelmise",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dhelmise",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dhelmise",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dhelmise",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Remoraid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Brawlers' Cave": [
-    {
-      "name": "Poliwag",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whismur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Psyduck",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Azurill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whismur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Poliwag",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Azurill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whismur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Poliwag",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Azurill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whismur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Psyduck",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Azurill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blissey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whismur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Poliwag",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Azurill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whismur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Psyduck",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Azurill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whismur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Poliwag",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Azurill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whismur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Poliwag",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Azurill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whismur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Poliwag",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Azurill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Bridge Field": [
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mawile",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Thievul",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Togepi",
-      "games": [
-        "sw",
-        "sh"
+  "Route 7": [
+    {
+      "name": "Toxel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -2619,2274 +817,62 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Thievul",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Shelmet",
       "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Togepi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Milcery",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Litwick",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Elgyem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Togepi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Thievul",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sudowoodo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Thievul",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Litwick",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Thievul",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Carkol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drednaw",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lanturn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cherubi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Elgyem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Elgyem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Throh",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sawk",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Elgyem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cramorant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bonsly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Maractus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Challenge Road": [
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Silicobra",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fletchling",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Jangmo-o",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Blissey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Blissey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Silicobra",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Silicobra",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Fletchling",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Fletchling",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mienfoo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skarmory",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rockruff",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    }
-  ],
-  "Axew's Eye": [
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Unfezant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Steenee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roselia",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Unfezant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munna",
-      "games": [
-        "sw",
-        "sh"
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Corviknight",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -4894,340 +880,22 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Unfezant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Charjabug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Unfezant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Crustle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudsdale",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Unfezant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Unfezant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudsdale",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Crawdaunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Manectric",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Unfezant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Octillery",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wishiwashi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cherubi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kingler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Axew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machoke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machoke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Axew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kingler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifblim",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Axew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Crawdaunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Axew",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm",
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -5235,725 +903,41 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Mudsdale",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Crustle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Crustle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudsdale",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Seismitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Crawdaunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kingler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Ballimere Lake": [
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cottonee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gossifleur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munchlax",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munchlax",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hatenna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munchlax",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cottonee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munchlax",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munchlax",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gossifleur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munchlax",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Elekid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munchlax",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Anorith",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dratini",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Relicanth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Anorith",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dratini",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Relicanth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Anorith",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dratini",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Relicanth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Anorith",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dratini",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Relicanth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Anorith",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dratini",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Relicanth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Anorith",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dratini",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Relicanth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Meowstic",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -5961,380 +945,23 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
-      "name": "Munchlax",
+      "name": "Perrserker",
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boltund",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cottonee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gossifleur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eevee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boltund",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swablu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Linoone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noivern",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morpeko",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boltund",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mimikyu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boltund",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Araquanid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cottonee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noivern",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boltund",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Carkol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boltund",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magmar",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gossifleur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boltund",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -6342,27 +969,38 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Araquanid",
+      "name": "Thievul",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Electabuzz",
+      "name": "Inkay",
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Tyrunt",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -6370,13 +1008,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -6386,6 +1023,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6393,6 +1036,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6400,6 +1049,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6407,6 +1062,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6414,6 +1075,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6421,6 +1088,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6428,6 +1101,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6435,18 +1114,38 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Boldore",
       "games": [
-        "sh"
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Gurdurr",
       "games": [
-        "sw"
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -6454,6 +1153,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -6461,42 +1166,60 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gurdurr",
-      "games": [
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Rufflet",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Vullaby",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Lunatone",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Solrock",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -6504,6 +1227,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -6511,6 +1240,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -6518,6 +1254,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -6525,31 +1268,37 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Delibird",
       "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
+        "sh",
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Darumaka",
       "games": [
         "sw"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6557,13 +1306,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -6571,18 +1319,880 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Throh",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Sawk",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Route 4": [
+    {
+      "name": "Meowth",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Wooloo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Milcery",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Joltik",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Cutiefly",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Budew",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Ferroseed",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Chewtle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Goldeen",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Electrike",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Yamper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Pumpkaboo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Pikachu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Eevee",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Route 6": [
+    {
+      "name": "Silicobra",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Heatmor",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Durant",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Duskull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Hippopotas",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Skorupi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Torkoal",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Hawlucha",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Drednaw",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Goldeen",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Yamask",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Helioptile",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Dugtrio",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Maractus",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Trapinch",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Axew",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Route 9": [
+    {
+      "name": "Cramorant",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Octillery",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Super Rod",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Kingler",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Pincurchin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Pelipper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Qwilfish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Mantyke",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Jellicent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Wishiwashi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Pyukumuku",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Super Rod",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mareanie",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gastrodon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld",
+        "Walking"
+      ]
+    },
+    {
+      "name": "Inkay",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Wailmer",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Super Rod",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mantine",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Super Rod",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Wailord",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Lapras",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Clobbopus",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Barbaracle",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bergmite",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Toxapex",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Dhelmise",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Perrserker",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Thievul",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Liepard",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Morpeko",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Remoraid",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -6592,6 +2202,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6599,6 +2215,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6606,6 +2228,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6613,24 +2241,48 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Darumaka",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Stonjourner",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Eiscue",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -6638,6 +2290,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm",
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -6645,6 +2312,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm",
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -6652,6 +2334,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm",
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -6659,6 +2356,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -6666,361 +2377,46 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Mr. Mime",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duraludon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mr. Mime",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duraludon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mr. Mime",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duraludon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mr. Mime",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duraludon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mr. Mime",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duraludon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mr. Mime",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duraludon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mr. Mime",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duraludon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mr. Mime",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duraludon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Klang",
       "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Klang",
-      "games": [
+        "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Rhydon",
       "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhydon",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Darumaka",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Mr. Mime",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7028,6 +2424,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -7035,6 +2437,487 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Axew's Eye": [
+    {
+      "name": "Klink",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Snover",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Delibird",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Diggersby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Unfezant",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Bewear",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Snowstorm",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Steenee",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Roselia",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Gloom",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Munna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Liepard",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Pelipper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Charjabug",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Baltoy",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Crustle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mudsdale",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Vanillish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing",
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Vulpix",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Growlithe",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Crawdaunt",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm",
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Manectric",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Octillery",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Wishiwashi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Gyarados",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Cherubi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Bronzong",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Kingler",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Axew",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Machoke",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Drifblim",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Claydol",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Seismitoad",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -7044,6 +2927,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7051,6 +2941,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -7058,6 +2956,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7065,18 +2969,50 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Lotad",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Seedot",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7084,13 +3020,17 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7098,6 +3038,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7105,6 +3052,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7112,25 +3065,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Lotad",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Seedot",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Budew",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7138,18 +3078,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Lotad",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Seedot",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -7157,13 +3092,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Budew",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -7171,6 +3106,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -7178,25 +3121,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Lotad",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Seedot",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Budew",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7204,6 +3135,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -7211,20 +3150,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7232,39 +3163,38 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Vulpix",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Growlithe",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -7272,20 +3202,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Budew",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7293,32 +3215,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Grubbin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lotad",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Seedot",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Budew",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -7326,6 +3228,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -7333,6 +3239,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -7340,32 +3250,53 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Lombre",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Nuzleaf",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -7373,6 +3304,15 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -7380,51 +3320,16 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Sandstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -7432,183 +3337,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ralts",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -7616,25 +3350,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -7644,6 +3365,22 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -7651,6 +3388,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -7658,6 +3401,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -7665,6 +3414,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -7672,6 +3425,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -7679,13 +3436,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -7693,6 +3447,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -7700,6 +3468,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -7707,6 +3489,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -7714,6 +3510,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -7721,125 +3531,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -7847,216 +3551,277 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
-    },
+    }
+  ],
+  "Challenge Road": [
     {
-      "name": "Chewtle",
+      "name": "Roggenrola",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Woobat",
+      "name": "Mienfoo",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Wimpod",
+      "name": "Blipbug",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Dwebble",
+      "name": "Happiny",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Pincurchin",
+      "name": "Pawniard",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Shinx",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Silicobra",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Fletchling",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Salandit",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Skarmory",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Rockruff",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Chansey",
       "games": [
-        "sw",
-        "sh"
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Chewtle",
+      "name": "Jangmo-o",
       "games": [
-        "sw",
-        "sh"
+        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Woobat",
+      "name": "Blissey",
       "games": [
-        "sw",
-        "sh"
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Wimpod",
+      "name": "Scraggy",
       "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
+        "sw"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -8066,6 +3831,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8073,6 +3852,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8080,6 +3873,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8087,55 +3894,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8143,62 +3915,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -8206,90 +3929,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -8297,48 +3944,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -8346,6 +3958,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -8353,6 +3969,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -8360,6 +3980,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -8367,6 +3991,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -8374,6 +4002,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -8381,6 +4013,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -8388,6 +4034,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -8395,6 +4055,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -8402,6 +4076,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -8409,111 +4097,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Magnemite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Psyduck",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dedenne",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morpeko",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magnemite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Psyduck",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dedenne",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morpeko",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magnemite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Psyduck",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dedenne",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morpeko",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -8521,202 +4117,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Magnemite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Psyduck",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dedenne",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morpeko",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magnemite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Psyduck",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dedenne",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morpeko",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magnemite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Psyduck",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dedenne",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morpeko",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magnemite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Psyduck",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fomantis",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dedenne",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morpeko",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magnemite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Psyduck",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dedenne",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morpeko",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -8724,6 +4130,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -8731,34 +4151,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -8766,20 +4172,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -8787,20 +4185,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -8808,69 +4198,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -8878,6 +4212,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -8885,6 +4225,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -8892,6 +4238,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -8899,6 +4251,1537 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Bridge Field": [
+    {
+      "name": "Sneasel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Cubchoo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Inkay",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm",
+        "Overcast",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Mawile",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Palpitoad",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vanillite",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Ferroseed",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Thievul",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Wobbuffet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Liepard",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Togepi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Karrablast",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Diggersby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Shelmet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Milcery",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Litwick",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Elgyem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog",
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Binacle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Shellos",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Wimpod",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Rhyhorn",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Rufflet",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vullaby",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Sudowoodo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Carkol",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Noibat",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Qwilfish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Goldeen",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Drednaw",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Lanturn",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Gyarados",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Cherubi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Cufant",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Zigzagoon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Cutiefly",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Toxel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Croagunk",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Scraggy",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Throh",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Sawk",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Munna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Stufful",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bronzor",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Cramorant",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bonsly",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Baltoy",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Maractus",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Frillish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Tranquill",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Woobat",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Brawlers' Cave": [
+    {
+      "name": "Poliwag",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Barboach",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Whismur",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Heavy Fog",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Woobat",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Lickitung",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Azurill",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Chansey",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Blissey",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Ballimere Lake": [
+    {
+      "name": "Mime Jr.",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Cottonee",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm",
+        "Snowstorm",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Shaking Trees",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gossifleur",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Yamper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Munchlax",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Hatenna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Dewpider",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vanillite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Magby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Elekid",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Basculin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Barboach",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Anorith",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Dratini",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Relicanth",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Vanillish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Boltund",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Shuckle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Tyrunt",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Corvisquire",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Eevee",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Indeedee",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Audino",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Swablu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Linoone",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Noivern",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Morpeko",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hattrem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mimikyu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Araquanid",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Cryogonal",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Carkol",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Magmar",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Galvantula",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Electabuzz",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -8908,6 +5791,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8915,6 +5804,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8922,6 +5817,17 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8929,6 +5835,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8936,6 +5848,17 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8943,13 +5866,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8957,6 +5879,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8964,20 +5892,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Eldegoss",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -8985,32 +5905,25 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Meowstic",
       "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Meowstic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Eldegoss",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9018,6 +5931,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9025,6 +5944,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9032,20 +5957,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Eldegoss",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9053,6 +5970,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9060,20 +5983,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Eldegoss",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9081,6 +5996,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9088,6 +6009,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9095,6 +6022,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9102,6 +6035,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9109,6 +6048,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9116,6 +6061,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9123,6 +6074,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9130,6 +6087,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9137,6 +6100,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9144,6 +6113,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9151,13 +6126,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Eldegoss",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -9165,6 +6139,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -9172,6 +6150,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -9179,6 +6161,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -9186,6 +6172,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -9193,18 +6183,36 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Swinub",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Mawile",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9212,6 +6220,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9219,6 +6234,16 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9226,49 +6251,63 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Croagunk",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Scraggy",
       "games": [
         "sw"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Nickit",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Hitmonlee",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Hitmonchan",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9276,30 +6315,60 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Sableye",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Duskull",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Gothorita",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Duosion",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9307,6 +6376,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9314,20 +6390,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Nickit",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9335,6 +6404,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9342,6 +6418,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9349,13 +6432,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9363,6 +6445,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9370,6 +6458,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9377,108 +6471,76 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Hippopotas",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Vulpix",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Growlithe",
       "games": [
         "sw"
-      ]
-    },
-    {
-      "name": "Drilbur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nickit",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Electrike",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nickit",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Braviary",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Mandibuzz",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Braviary",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mandibuzz",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Braviary",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mandibuzz",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Braviary",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mandibuzz",
-      "games": [
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -9486,2534 +6548,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Braviary",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mandibuzz",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Braviary",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mandibuzz",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Braviary",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mandibuzz",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Braviary",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mandibuzz",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Braviary",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mandibuzz",
-      "games": [
-        "sh"
-      ]
-    }
-  ],
-  "East Lake Axewell": [
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Budew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Grubbin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Onix",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudbray",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Onix",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Joltik",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Electrike",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chinchou",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wishiwashi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Grubbin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudbray",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudbray",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Electrike",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Galar Mine": [
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Timburr",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drilbur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Timburr",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Timburr",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drilbur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Timburr",
-      "games": [
-        "sh"
-      ]
-    }
-  ],
-  "Frostpoint Field": [
-    {
-      "name": "Smoochum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Smoochum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Smoochum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swablu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Smoochum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gothita",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Solosis",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hatenna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Smoochum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Smoochum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abomasnow",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jynx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abomasnow",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dubwool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jynx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abomasnow",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swablu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jynx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abomasnow",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jynx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gothorita",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Duosion",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mimikyu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abomasnow",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jynx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abomasnow",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dubwool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jynx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magmar",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Giant's Bed": [
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swablu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hatenna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Elekid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whiscash",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lileep",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Absol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dubwool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gurdurr",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eevee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Swablu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Linoone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lampent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Lampent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clefairy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mimikyu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Araquanid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dubwool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Magmar",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Heatmor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Durant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Electabuzz",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Galvantula",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Araquanid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -12023,6 +6563,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -12030,6 +6585,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -12037,6 +6607,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -12044,55 +6628,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -12100,34 +6649,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -12135,34 +6663,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -12170,90 +6677,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -12261,48 +6692,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -12310,6 +6706,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -12317,6 +6727,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -12324,41 +6748,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -12366,27 +6769,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -12394,27 +6782,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -12422,104 +6795,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -12527,6 +6809,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -12534,6 +6820,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -12541,6 +6831,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -12548,6 +6842,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -12555,20 +6853,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -12576,6 +6864,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -12583,6 +6885,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -12590,118 +6906,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abra",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klefki",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abra",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klefki",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ralts",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abra",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klefki",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -12709,202 +6926,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abra",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klefki",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abra",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klefki",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abra",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klefki",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fomantis",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abra",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klefki",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Buneary",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jigglypuff",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abra",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klefki",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -12912,4348 +6939,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    }
-  ],
-  "Frigid Sea": [
-    {
-      "name": "Spheal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hatenna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Elekid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lapras",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lapras",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dhelmise",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beartic",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Absol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swablu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mimikyu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Araquanid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beartic",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Araquanid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Spheal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Electabuzz",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tirtouga",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Giant's Cap": [
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eldegoss",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eldegoss",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Munna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eldegoss",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eldegoss",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drilbur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudbray",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drilbur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Joltik",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cherubi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Linoone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Riolu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Linoone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Liepard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Linoone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gothita",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Solosis",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clefairy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Linoone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drednaw",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Quagsire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Linoone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Carkol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Linoone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Carkol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Quagsire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drednaw",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Manectric",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Riolu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gothita",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Solosis",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clefairy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Riolu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gothorita",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Solosis",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Clefairy",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clefairy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lunatone",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Solrock",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sh"
-      ]
-    }
-  ],
-  "Giant's Foot": [
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sizzlipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hatenna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sizzlipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Elekid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cufant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whiscash",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lileep",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Archen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Absol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Centiskorch",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gurdurr",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Archen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Swablu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Archen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Archen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mimikyu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Araquanid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Archen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Archen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Archen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Centiskorch",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Magmar",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Archen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Araquanid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Electabuzz",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Archen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Galvantula",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Giant's Mirror": [
-    {
-      "name": "Swinub",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Budew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roselia",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Impidimp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Milcery",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mimikyu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hippowdon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dottler",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swinub",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Joltik",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Applin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drednaw",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chinchou",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cherubi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Natu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nickit",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Throh",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sawk",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Farfetch'd",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Corsola",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Swirlix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Morelull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Natu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Natu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drilbur",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Natu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Heatmor",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Durant",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Heatmor",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Durant",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Helioptile",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Joltik",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Natu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -17263,6 +6954,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -17270,6 +6976,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -17277,6 +6997,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -17284,55 +7019,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -17340,27 +7040,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -17368,34 +7054,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -17403,41 +7068,16 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm",
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing",
+        "Walking - Overworld"
       ]
     },
     {
@@ -17445,62 +7085,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -17508,55 +7099,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -17564,6 +7113,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
       ]
     },
     {
@@ -17571,6 +7127,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -17578,6 +7140,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -17585,13 +7151,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -17599,6 +7162,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -17606,6 +7173,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -17613,13 +7184,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -17627,13 +7195,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -17641,18 +7216,60 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Oranguru",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Passimian",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -17660,165 +7277,31 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tangela",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Passimian",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Tangela",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Croagunk",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Passimian",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tangela",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zorua",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Passimian",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -17826,829 +7309,401 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tangela",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Passimian",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tangela",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Silicobra",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Passimian",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tangela",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Passimian",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fomantis",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tangela",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Passimian",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Venipede",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tangela",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Foongus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Passimian",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
-  "Galar Mine No. 2": [
+  "East Lake Axewell": [
     {
-      "name": "Noibat",
+      "name": "Vanillite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Snover",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Minccino",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Overcast",
+        "Heavy Fog",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Stufful",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Oddish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Thunderstorm",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bunnelby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Pidove",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "All Weather",
+        "Snowstorm",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Budew",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Purrloin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Munna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Wingull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Grubbin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Dwebble",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Baltoy",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Onix",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Snorunt",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing",
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mudbray",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Vulpix",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Wimpod",
+      "name": "Growlithe",
       "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Barboach",
+      "name": "Joltik",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Chewtle",
+      "name": "Electrike",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Corphish",
+      "name": "Goldeen",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
       ]
     },
     {
-      "name": "Shellos",
+      "name": "Shellder",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
       ]
     },
     {
-      "name": "Wimpod",
+      "name": "Frillish",
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noibat",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Hulbury": [
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -18656,600 +7711,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wishiwashi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Honeycalm Sea": [
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacruel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fletchinder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chinchou",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lanturn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -19257,6 +7724,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -19264,481 +7735,108 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
-      "name": "Sharpedo",
+      "name": "Pancham",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Overcast",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bounsweet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Butterfree",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
-  "Lake of Outrage": [
+  "Frigid Sea": [
     {
-      "name": "Perrserker",
+      "name": "Spheal",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm",
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Doublade",
+      "name": "Mime Jr.",
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Togedemaru",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Duraludon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Obstagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Orbeetle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skuntank",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skuntank",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Grimmsnarl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pangoro",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Pangoro",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Falinks",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Larvitar",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Jangmo-o",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dreepy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dreepy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gardevoir",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cramorant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Quagsire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Deino",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Barbaracle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goomy",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dugtrio",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hippowdon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pupitar",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Obstagoon",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Piloswine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mr. Mime",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Obstagoon",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Eiscue",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhydon",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhydon",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Coalossal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandaconda",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandaconda",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Larvitar",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Jangmo-o",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Turtonator",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Stonjourner",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boltund",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boltund",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Drednaw",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Drednaw",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Zweilous",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sliggoo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Drampa",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hakamo-o",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dreepy",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -19746,546 +7844,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barraskewda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barraskewda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barraskewda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barraskewda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barraskewda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barraskewda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barraskewda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barraskewda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barraskewda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barraskewda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lanturn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Qwilfish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cherubi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klinklang",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bisharp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanilluxe",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golurk",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Copperajah",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beheeyem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Braviary",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mandibuzz",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Golurk",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Garbodor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drapion",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golurk",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Weezing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hitmontop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drakloak",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hatterene",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golurk",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gothitelle",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Reuniclus",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drakloak",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Seismitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Araquanid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golurk",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golisopod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rotom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drakloak",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Excadrill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golurk",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pupitar",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Zweilous",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Glalie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanilluxe",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golurk",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Abomasnow",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20293,207 +7858,267 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Ninetales",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Arcanine",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Heatmor",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Durant",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Golurk",
+      "name": "Hatenna",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Lampent",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Ditto",
+      "name": "Dewpider",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Lampent",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Flygon",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Heatmor",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Durant",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Flygon",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Galvantula",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Galvantula",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Noivern",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Noivern",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Golurk",
+      "name": "Elekid",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Ditto",
+      "name": "Avalugg",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Haxorus",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Morpeko",
+      "name": "Wailmer",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
       ]
     },
     {
-      "name": "Rotom",
+      "name": "Vanillish",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Drakloak",
+      "name": "Cryogonal",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
-      "name": "Haxorus",
+      "name": "Eiscue",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
       ]
-    }
-  ],
-  "Lakeside Cave": [
+    },
     {
-      "name": "Zubat",
+      "name": "Tirtouga",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Aron",
+      "name": "Lapras",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
-      "name": "Carbink",
+      "name": "Pincurchin",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Carkol",
+      "name": "Magikarp",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
-      "name": "Sableye",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mawile",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Ferroseed",
+      "name": "Basculin",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
-      "name": "Noivern",
+      "name": "Gyarados",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Dhelmise",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Beartic",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Absol",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -20501,6 +8126,3534 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Sneasel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Swablu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hattrem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mimikyu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Araquanid",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Electabuzz",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Galar Mine": [
+    {
+      "name": "Roggenrola",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Timburr",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Rolycoly",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Diglett",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Woobat",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Drilbur",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Giant's Bed": [
+    {
+      "name": "Nidoran♀",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Nidoran♂",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mime Jr.",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vanillite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Shelmet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Wooloo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Swablu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hatenna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Dewpider",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Magby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Elekid",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Barboach",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Basculin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Gyarados",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Whiscash",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Lileep",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Bronzong",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Stonjourner",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Snorunt",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Vanillish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Cryogonal",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Absol",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Audino",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Dubwool",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gurdurr",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Eevee",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Linoone",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Lampent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hattrem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Morgrem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Clefairy",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mimikyu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Araquanid",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Magmar",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Heatmor",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Durant",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Electabuzz",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Galvantula",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Giant's Mirror": [
+    {
+      "name": "Swinub",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Cubchoo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Snover",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Machop",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Koffing",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Skorupi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Dottler",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Budew",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Roselia",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Impidimp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Milcery",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Mimikyu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Shellos",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Hippowdon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Diggersby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Diglett",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Torkoal",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Joltik",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Applin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Drednaw",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Mareanie",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Chinchou",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Gyarados",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Cherubi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Pawniard",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Vanillite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Natu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Woobat",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Pumpkaboo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gloom",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Tranquill",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Sandstorm",
+        "Intense Sun",
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Nickit",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Butterfree",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Throh",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Sawk",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Farfetch'd",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Corsola",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Spritzee",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Swirlix",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Morelull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Cutiefly",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Wimpod",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Palpitoad",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Chewtle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Rhyhorn",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Drilbur",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Delibird",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Heatmor",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Durant",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Helioptile",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Yamper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Corvisquire",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Excadrill",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Dugtrio",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Boldore",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Frostpoint Field": [
+    {
+      "name": "Smoochum",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Mime Jr.",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Snover",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vanillite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Wooloo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Swablu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gothita",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Solosis",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Hatenna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Magby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Abomasnow",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Vanillish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Cryogonal",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Jynx",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Amaura",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Audino",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Dubwool",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Sneasel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hattrem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gothorita",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Duosion",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mimikyu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Magmar",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Giant's Foot": [
+    {
+      "name": "Bronzor",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Mime Jr.",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vanillite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Cufant",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Sizzlipede",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Phantump",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hatenna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Dewpider",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Magby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Elekid",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Barboach",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Basculin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Gyarados",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Whiscash",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Lileep",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Copperajah",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bronzong",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Stonjourner",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Claydol",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Snorunt",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Archen",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Vanillish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Cryogonal",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Absol",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Audino",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Centiskorch",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gurdurr",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Swablu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hattrem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Morgrem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mimikyu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Araquanid",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Magmar",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Electabuzz",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Galvantula",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Galar Mine No. 2": [
+    {
+      "name": "Noibat",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Wimpod",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Scraggy",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Shuckle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Shellos",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Binacle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Chewtle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Super Rod",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Stunfisk",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Croagunk",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm",
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Barboach",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Corphish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    }
+  ],
+  "Giant's Cap": [
+    {
+      "name": "Snorunt",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Pawniard",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Delibird",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Dottler",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Thunderstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Lombre",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Nuzleaf",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Eldegoss",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Stunky",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Munna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Karrablast",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Shelmet",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Duskull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Palpitoad",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Shellos",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Golett",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Drilbur",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Mudbray",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Snover",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Baltoy",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Dugtrio",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Joltik",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Toxel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Goldeen",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Krabby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Corphish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Gyarados",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Cherubi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Sneasel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Vanillite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Minccino",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Linoone",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Riolu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Noctowl",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Liepard",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Croagunk",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Scraggy",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gloom",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gothita",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Solosis",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Clefairy",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Drednaw",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Quagsire",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Carkol",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Diggersby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Shuckle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Torkoal",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Manectric",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Blipbug",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hoothoot",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Wooper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Chewtle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bunnelby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Rolycoly",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Zigzagoon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gothorita",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Lunatone",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Solrock",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Rhyhorn",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Boldore",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -20510,6 +11663,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -20517,6 +11678,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20524,6 +11691,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -20531,6 +11706,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20538,6 +11727,18 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20545,13 +11746,18 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20559,13 +11765,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -20573,13 +11780,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20587,6 +11793,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Snowstorm",
+        "Normal Weather",
+        "Raining",
+        "Sandstorm",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -20594,20 +11813,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Espurr",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20615,13 +11826,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Espurr",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20629,20 +11839,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20650,6 +11852,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20657,44 +11865,40 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Karrablast",
       "games": [
-        "sw"
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Shelmet",
       "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
+        "sh",
         "sw"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20702,6 +11906,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20709,6 +11919,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20716,20 +11932,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Espurr",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20737,13 +11945,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20751,32 +11958,36 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Espurr",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Vulpix",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Growlithe",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20784,27 +11995,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Espurr",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20812,6 +12008,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20819,32 +12021,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Espurr",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -20852,6 +12034,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -20859,6 +12045,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -20866,55 +12056,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machoke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -20922,6 +12070,40 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Pumpkaboo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -20929,6 +12111,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -20936,97 +12125,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Machoke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machoke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Honedge",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -21034,6 +12140,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -21041,34 +12153,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -21076,109 +12166,36 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machoke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sudowoodo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machoke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Trapinch",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Axew",
       "games": [
         "sw"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -21186,62 +12203,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sudowoodo",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -21249,48 +12216,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Machoke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -21298,48 +12229,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machoke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pumpkaboo",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -21347,4653 +12242,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Motostoke": [
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Insular Sea": [
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Horsea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Horsea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Horsea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacruel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Horsea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Horsea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Horsea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Horsea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Horsea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fletchinder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Horsea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chinchou",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lanturn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wishiwashi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Applin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Motostoke Outskirts": [
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Impidimp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sudowoodo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hatenna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Throh",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sawk",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    }
-  ],
-  "Loop Lagoon": [
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fletchling",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacruel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fletchinder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cloyster",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Applin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blissey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fletchling",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Clobbopus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pincurchin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandygast",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Honeycalm Island": [
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Petilil",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacruel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fletchinder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wailmer",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chinchou",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lanturn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wishiwashi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Petilil",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Petilil",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Petilil",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Petilil",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blissey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Petilil",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Petilil",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Petilil",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Petilil",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Petilil",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Path to the Peak": [
-    {
-      "name": "Frosmoth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Absol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frosmoth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Druddigon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frosmoth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swablu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frosmoth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frosmoth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frosmoth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frosmoth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frosmoth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Druddigon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frosmoth",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Motostoke Riverbank": [
-    {
-      "name": "Pawniard",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Eldegoss",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dubwool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dubwool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Espurr",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Elgyem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Binacle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Onix",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Litwick",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Noctowl",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shellos",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boltund",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corvisquire",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Arrokuda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Barraskewda",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Greedent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cherubi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Gossifleur",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gossifleur",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Munchlax",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Munchlax",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Koffing",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rookidee",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rookidee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Throh",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sawk",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Clefairy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Clefairy",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wobbuffet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wimpod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sudowoodo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sudowoodo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Cutiefly",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rolycoly",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mareanie",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Chewtle",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sh"
-      ]
-    }
-  ],
-  "North Lake Miloch": [
-    {
-      "name": "Delibird",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diggersby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Natu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ralts",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Grubbin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudbray",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudbray",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Grubbin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Joltik",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Cherubi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ralts",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Palpitoad",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gloom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -26003,6 +12257,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -26010,6 +12272,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -26017,6 +12294,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -26024,13 +12308,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -26038,6 +12329,15 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -26045,6 +12345,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -26052,13 +12358,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -26066,20 +12371,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Onix",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -26087,13 +12386,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -26101,18 +12399,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -26120,18 +12412,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -26139,116 +12425,40 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Lombre",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Nuzleaf",
       "games": [
         "sw"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudsdale",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Onix",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swinub",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Onix",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -26256,13 +12466,27 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Bronzor",
+      "name": "Dwebble",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -26270,13 +12494,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bewear",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -26284,13 +12507,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -26298,6 +12520,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -26305,6 +12531,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -26312,6 +12542,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -26319,6 +12553,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -26326,6 +12564,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -26333,6 +12575,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -26340,6 +12586,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26347,51 +12600,29 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Machop",
       "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Machoke",
-      "games": [
+        "sh",
         "sw"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Sandstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26399,13 +12630,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26413,13 +12644,15 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26427,6 +12660,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26434,6 +12673,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26441,13 +12686,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26455,32 +12699,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26488,6 +12712,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26495,55 +12725,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stufful",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26551,32 +12738,36 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Vulpix",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Growlithe",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26584,13 +12775,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26598,60 +12788,748 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
-  "Roaring-Sea Caves": [
+  "Honeycalm Island": [
+    {
+      "name": "Combee",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Petilil",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Blipbug",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Happiny",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Wingull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Tentacool",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Wailmer",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Mantyke",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Sandstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Skrelp",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Clauncher",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Gyarados",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Dragalge",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Clawitzer",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Tentacruel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Jellicent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Drifloon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Pelipper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Fletchinder",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Chinchou",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Lanturn",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
     {
       "name": "Magikarp",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
-      "name": "Omanyte",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Kabuto",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
+      "name": "Wishiwashi",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Chansey",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Blissey",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Hulbury": [
+    {
+      "name": "Arrokuda",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Chinchou",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Chewtle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
       "name": "Basculin",
       "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Wishiwashi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    }
+  ],
+  "Honeycalm Sea": [
+    {
+      "name": "Tentacool",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Wingull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Wailmer",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Mantyke",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Sandstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Skrelp",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Clauncher",
+      "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
+      "name": "Gyarados",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
-      "name": "Feebas",
+      "name": "Dragalge",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Clawitzer",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Tentacruel",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Jellicent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Drifloon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Pelipper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Fletchinder",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Chinchou",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Lanturn",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -26659,335 +13537,294 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
-      "name": "Barboach",
+      "name": "Wishiwashi",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
-      "name": "Basculin",
+      "name": "Sharpedo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Glimwood Tangle": [
+    {
+      "name": "Shiinotic",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Morgrem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hattrem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Spritzee",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Swirlix",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Basculin",
+      "name": "Phantump",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Sinistea",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Ponyta",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Omanyte",
+      "name": "Oranguru",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Passimian",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Kabuto",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Feebas",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
+      "name": "Indeedee",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Omanyte",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Kabuto",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Feebas",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Omanyte",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Kabuto",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Feebas",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Omanyte",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Kabuto",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Feebas",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Omanyte",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Kabuto",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Feebas",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Omanyte",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Kabuto",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Feebas",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Omanyte",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Kabuto",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Feebas",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
+    }
+  ],
+  "Lakeside Cave": [
     {
       "name": "Zubat",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Aron",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -26995,32 +13832,75 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Piloswine",
+      "name": "Carkol",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Larvitar",
+      "name": "Sableye",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Deino",
+      "name": "Mawile",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Riolu",
+      "name": "Ferroseed",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Noivern",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -27028,608 +13908,3407 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
-  "Potbottom Desert": [
+  "Lake of Outrage": [
     {
-      "name": "Sandile",
+      "name": "Perrserker",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Doublade",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Corviknight",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Togedemaru",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Eiscue",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Sandile",
+      "name": "Duraludon",
       "games": [
-        "sw"
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Rhyhorn",
+      "name": "Obstagoon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Sandstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Bewear",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Orbeetle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Ditto",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Snowstorm",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Skuntank",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Grimmsnarl",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Pangoro",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Falinks",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Larvitar",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Jangmo-o",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Torkoal",
+      "name": "Dreepy",
       "games": [
+        "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Torkoal",
+      "name": "Claydol",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Bronzong",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Indeedee",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Gardevoir",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Pelipper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Cramorant",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Quagsire",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Deino",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Rufflet",
+      "name": "Barbaracle",
       "games": [
-        "sw"
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Vullaby",
+      "name": "Goomy",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Dugtrio",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Hippowdon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Stunfisk",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Stonjourner",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Pupitar",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Snom",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Piloswine",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Mr. Mime",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Rhydon",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Coalossal",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Sandaconda",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Turtonator",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Boltund",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Drednaw",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Jellicent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Zweilous",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Thunderstorm",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Sliggoo",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Drampa",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Hakamo-o",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vanillite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Mantyke",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Mantine",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Barraskewda",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Lanturn",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Qwilfish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Gyarados",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Cherubi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Klinklang",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bisharp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Vanilluxe",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Golurk",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Copperajah",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Beheeyem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Braviary",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mandibuzz",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Sigilyph",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Garbodor",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Drapion",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Weezing",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hitmontop",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Drakloak",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Wobbuffet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hatterene",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gothitelle",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Reuniclus",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Seismitoad",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Araquanid",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Golisopod",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Rotom",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Excadrill",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Boldore",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Glalie",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Abomasnow",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bergmite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Ninetales",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Arcanine",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Heatmor",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Durant",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Lampent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Flygon",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Galvantula",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Noivern",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Haxorus",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Morpeko",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Motostoke": [
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Chewtle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Barboach",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    }
+  ],
+  "Loop Lagoon": [
+    {
+      "name": "Wingull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Blipbug",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Clobbopus",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Happiny",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Inkay",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Drifloon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Krabby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Fletchling",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Tentacool",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Tentacruel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Pelipper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Fletchinder",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Shellder",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Cloyster",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Applin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Mareanie",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Dwebble",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Pincurchin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Chansey",
       "games": [
+        "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Blissey",
       "games": [
+        "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Blissey",
+      "name": "Sandygast",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Insular Sea": [
+    {
+      "name": "Exeggcute",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Wingull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Blipbug",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Happiny",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Tentacool",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Horsea",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Mantyke",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Sandstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Skrelp",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Clauncher",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
-      "name": "Sandile",
+      "name": "Gyarados",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Dragalge",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
-      "name": "Sandile",
+      "name": "Clawitzer",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Tentacruel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Jellicent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Drifloon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Pelipper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Fletchinder",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Chinchou",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Lanturn",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Wishiwashi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Applin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    }
+  ],
+  "North Lake Miloch": [
+    {
+      "name": "Delibird",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Snover",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Stunky",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Snorunt",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Stufful",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Pidove",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Diggersby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Machop",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Gastly",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Natu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Ralts",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Tympole",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Grubbin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Dwebble",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Baltoy",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Mudbray",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Joltik",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vanillite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Drifloon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Frillish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Barboach",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Wingull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Goldeen",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Sandstorm",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Basculin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Cherubi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Klink",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Purrloin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bunnelby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gloom",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Palpitoad",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Golett",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Vulpix",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Growlithe",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Motostoke Riverbank": [
+    {
+      "name": "Pawniard",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Sneasel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Corvisquire",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Ferroseed",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Sigilyph",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Noctowl",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Eldegoss",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Dubwool",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Skorupi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Normal Weather",
+        "Raining",
+        "Sandstorm",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Espurr",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Elgyem",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Karrablast",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Shelmet",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Binacle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Rhyhorn",
       "games": [
+        "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Rhyhorn",
+      "name": "Onix",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vanillite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing",
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Litwick",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Shellos",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Wimpod",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm",
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Boltund",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Arrokuda",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Basculin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Mantyke",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Barraskewda",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Mareanie",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Super Rod",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Greedent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Cherubi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Purrloin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Cutiefly",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gossifleur",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Wooloo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Munchlax",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Koffing",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Rookidee",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Throh",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Sawk",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Shinx",
+      "name": "Clefairy",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Wobbuffet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Duskull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Chewtle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Dewpider",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Sudowoodo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Rolycoly",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Salandit",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Torkoal",
       "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
+        "sh",
         "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Rufflet",
+      "name": "Yamper",
       "games": [
-        "sw"
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Vullaby",
+      "name": "Toxel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Motostoke Outskirts": [
+    {
+      "name": "Croagunk",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Silicobra",
-      "games": [
-        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Scraggy",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Silicobra",
+      "name": "Roggenrola",
       "games": [
-        "sw"
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Torkoal",
+      "name": "Pawniard",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Chewtle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Impidimp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Noctowl",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Sudowoodo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Koffing",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hatenna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Throh",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Torkoal",
+      "name": "Sawk",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
+      "name": "Salandit",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Fletchling",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Fletchling",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandile",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -27639,6 +17318,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -27646,6 +17332,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -27653,6 +17353,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -27660,6 +17374,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -27667,6 +17395,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -27674,41 +17416,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -27716,48 +17436,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -27765,34 +17450,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -27800,90 +17463,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -27891,41 +17477,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -27933,69 +17490,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Karrablast",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -28003,6 +17503,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28010,6 +17517,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28017,6 +17531,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28024,6 +17552,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28031,62 +17565,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drakloak",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28094,65 +17585,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drakloak",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lampent",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28160,19 +17599,24 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Ponyta",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Drakloak",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28180,27 +17624,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28208,104 +17637,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drakloak",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drakloak",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drakloak",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28313,13 +17651,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Drakloak",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28327,6 +17664,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28334,34 +17677,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♀",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nidoran♂",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28369,6 +17690,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -28376,1951 +17703,72 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Araquanid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drakloak",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
-  "Glimwood Tangle": [
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Swirlix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ponyta",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Passimian",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Swirlix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Passimian",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ponyta",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ponyta",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ponyta",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ponyta",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ponyta",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ponyta",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ponyta",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ponyta",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shiinotic",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Morgrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Spritzee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sinistea",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Ponyta",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Indeedee",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Oranguru",
-      "games": [
-        "sh"
-      ]
-    }
-  ],
-  "Rolling Fields": [
-    {
-      "name": "Swinub",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Swinub",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Budew",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Budew",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Munna",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Munna",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Natu",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Natu",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lotad",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Swinub",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Swinub",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Minccino",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudbray",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mudbray",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Joltik",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Joltik",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Electrike",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Electrike",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cherubi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ralts",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ralts",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Electrike",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Combee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ralts",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ralts",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Electrike",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Metapod",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Diglett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Slumbering Weald": [
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Weezing",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rookidee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corviknight",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hoothoot",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Orbeetle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Butterfree",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Grubbin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunfisk",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Whiscash",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
+  "Roaring-Sea Caves": [
     {
       "name": "Magikarp",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Omanyte",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Kabuto",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -30328,62 +17776,262 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
-      "name": "Weezing",
+      "name": "Basculin",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
-      "name": "Munna",
+      "name": "Vanillish",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
-      "name": "Orbeetle",
+      "name": "Feebas",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
-      "name": "Corviknight",
+      "name": "Zubat",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Skwovet",
+      "name": "Carbink",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Rookidee",
+      "name": "Piloswine",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Blipbug",
+      "name": "Larvitar",
       "games": [
-        "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Grubbin",
+      "name": "Deino",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Riolu",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Audino",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Path to the Peak": [
+    {
+      "name": "Frosmoth",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Snom",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Absol",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Audino",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Druddigon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Swablu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -30393,6 +18041,17 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -30400,6 +18059,17 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -30407,6 +18077,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -30414,27 +18098,18 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Swinub",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Smoochum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -30442,27 +18117,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swinub",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Smoochum",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -30470,32 +18131,37 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Gothita",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Solosis",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -30503,76 +18169,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Swinub",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Smoochum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swinub",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Smoochum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -30580,48 +18183,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swinub",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Smoochum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -30629,6 +18196,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -30636,13 +18207,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -30650,6 +18218,17 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -30657,6 +18236,16 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -30664,6 +18253,17 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -30671,6 +18271,17 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -30678,6 +18289,17 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -30685,69 +18307,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Piloswine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jynx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Piloswine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swablu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jynx",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -30755,13 +18321,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -30769,60 +18334,36 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Piloswine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jynx",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Gothorita",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Duosion",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hatenna",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -30830,6 +18371,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -30837,97 +18384,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Piloswine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jynx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Piloswine",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dubwool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jynx",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -30935,27 +18397,914 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
-    },
+    }
+  ],
+  "Rolling Fields": [
     {
-      "name": "Amaura",
+      "name": "Swinub",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Audino",
+      "name": "Delibird",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Cryogonal",
+      "name": "Snorunt",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Bunnelby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Minccino",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Bounsweet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Metapod",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Thunderstorm",
+        "Snowstorm",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Oddish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Budew",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Munna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Natu",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Lotad",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Nuzleaf",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Wingull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Dwebble",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Baltoy",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Golett",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vanillite",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing",
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Mudbray",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vulpix",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Growlithe",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Joltik",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Electrike",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Cherubi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Tyrogue",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Combee",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Ralts",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Pancham",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Pidove",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Butterfree",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Diglett",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Roggenrola",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Potbottom Desert": [
+    {
+      "name": "Sandile",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Rhyhorn",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Torkoal",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Rufflet",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Vullaby",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Chansey",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Pawniard",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Jangmo-o",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Blissey",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Shinx",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Silicobra",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Scraggy",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Fletchling",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Slumbering Weald": [
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Weezing",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Munna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Rookidee",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Corviknight",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hoothoot",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Orbeetle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Blipbug",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Butterfree",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Grubbin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Stunfisk",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Whiscash",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Barboach",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     }
   ],
@@ -30965,6 +19314,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun",
+        "Raining",
+        "Sandstorm",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -30972,6 +19336,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -30979,6 +19357,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -30986,20 +19371,18 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -31007,27 +19390,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -31035,76 +19404,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -31112,41 +19418,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -31154,18 +19431,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
       "name": "Basculin",
       "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Basculin",
-      "games": [
+        "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -31173,30 +19453,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -31204,6 +19464,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31211,6 +19478,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31218,6 +19492,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31225,6 +19506,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31232,12 +19520,29 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Darumaka",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31245,6 +19550,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31252,20 +19563,17 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31273,6 +19581,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31280,41 +19595,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31322,34 +19609,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31357,13 +19622,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31371,6 +19635,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31378,76 +19648,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beartic",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31455,34 +19661,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snom",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dubwool",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31490,34 +19674,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Druddigon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Amaura",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Beldum",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -31527,6 +19689,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -31534,6 +19711,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -31541,6 +19733,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -31548,55 +19754,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -31604,62 +19775,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -31667,90 +19789,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -31758,48 +19804,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shelmet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -31807,6 +19818,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -31814,6 +19829,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -31821,6 +19840,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -31828,6 +19851,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -31835,13 +19862,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -31849,13 +19873,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm",
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31863,6 +19895,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31870,6 +19916,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -31877,143 +19937,31 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bouffalant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Croagunk",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Pawniard",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bouffalant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bouffalant",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -32021,266 +19969,25 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Goomy",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bouffalant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bouffalant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bouffalant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fomantis",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bouffalant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skorupi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dunsparce",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Goomy",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lickitung",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bouffalant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -32288,6 +19995,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -32297,6 +20010,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32304,6 +20024,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32311,6 +20039,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32318,13 +20059,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm",
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32332,6 +20081,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Raining",
+        "Overcast",
+        "Heavy Fog",
+        "Sandstorm",
+        "Intense Sun",
+        "Thunderstorm",
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32339,20 +20103,16 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Raining",
+        "Sandstorm",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32360,13 +20120,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -32374,6 +20134,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Snowstorm",
+        "Normal Weather",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32381,20 +20156,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -32402,34 +20169,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32437,6 +20183,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -32444,6 +20197,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -32451,13 +20210,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -32465,6 +20224,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -32472,53 +20237,41 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing",
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing",
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Vulpix",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Growlithe",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Roselia",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nincada",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32526,6 +20279,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -32533,27 +20292,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32561,6 +20306,22 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm",
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32568,6 +20329,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -32575,230 +20350,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
       ]
     },
     {
@@ -32806,6 +20372,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Super Rod",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32813,13 +20386,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Barboach",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -32827,27 +20397,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Super Rod",
+        "Walking - Overworld"
       ]
     },
     {
@@ -32855,113 +20411,73 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Krabby",
       "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
+        "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Stunky",
       "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
+        "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Sandstorm",
+        "Intense Sun",
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Lombre",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Nuzleaf",
       "games": [
         "sw"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lombre",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nuzleaf",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -32969,55 +20485,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ralts",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -33025,6 +20498,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -33032,1963 +20512,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Mudbray",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Corphish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Joltik",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pyukumuku",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Stunky",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Stepping-Stone Sea": [
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacruel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Fletchinder",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chinchou",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lanturn",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wishiwashi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Applin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Flapple",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Appletun",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blissey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blissey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Three-Point Pass": [
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hatenna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooloo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Elekid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mime Jr.",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bergmite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Absol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dubwool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golurk",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Swablu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Phantump",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golurk",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Hattrem",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mimikyu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Araquanid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cryogonal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magmar",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Druddigon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dubwool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Heatmor",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Durant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bronzong",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Avalugg",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Claydol",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Electabuzz",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Galvantula",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Araquanid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Audino",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -34998,6 +20527,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -35005,6 +20542,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35012,6 +20555,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -35019,18 +20570,51 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Boldore",
       "games": [
-        "sh"
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Gurdurr",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35038,13 +20622,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Impidimp",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35052,6 +20636,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35059,32 +20649,36 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Spritzee",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Swirlix",
       "games": [
         "sw"
-      ]
-    },
-    {
-      "name": "Ribombee",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Impidimp",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35092,6 +20686,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35099,13 +20699,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Impidimp",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35113,6 +20712,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35120,6 +20725,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35127,13 +20738,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Impidimp",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35141,18 +20751,27 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Rhyhorn",
       "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
+        "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35160,18 +20779,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Rhyhorn",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35179,39 +20793,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Impidimp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Gurdurr",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35219,32 +20806,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Gurdurr",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Impidimp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drilbur",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -35252,25 +20819,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Boldore",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Gurdurr",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Impidimp",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -35278,32 +20833,49 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
       "name": "Baltoy",
       "games": [
-        "sw"
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Bronzor",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35311,6 +20883,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35318,6 +20904,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35325,13 +20924,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35339,6 +20937,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35346,20 +20951,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35367,39 +20964,36 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Croagunk",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Scraggy",
       "games": [
         "sw"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35407,6 +21001,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35414,32 +21014,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35447,13 +21027,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Ninjask",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35461,32 +21040,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35494,6 +21054,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35501,13 +21067,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35515,60 +21080,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35576,13 +21100,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Zigzagoon",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35590,20 +21113,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35611,244 +21126,64 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bronzor",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Rufflet",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Vullaby",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ninjask",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Machoke",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Toxicroak",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Hatenna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Nickit",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ninjask",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bonsly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35856,136 +21191,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Maractus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Roggenrola",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Yamper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Rufflet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Vullaby",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -35993,27 +21205,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ferroseed",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -36021,199 +21226,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Tyrogue",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Croagunk",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scraggy",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Hatenna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Munna",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Nickit",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cramorant",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bonsly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubchoo",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sneasel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Maractus",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Salandit",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Dewpider",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Toxel",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pikachu",
-      "games": [
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -36221,6 +21240,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -36228,160 +21261,199 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tranquill",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sigilyph",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
-  "Tunnel to the Top": [
+  "Three-Point Pass": [
     {
-      "name": "Zubat",
+      "name": "Bronzor",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Carbink",
+      "name": "Mime Jr.",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Snorunt",
+      "name": "Vanillite",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Bagon",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gible",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clefairy",
+      "name": "Bergmite",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Wooloo",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Phantump",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Hatenna",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Dewpider",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Magby",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Elekid",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Bronzong",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -36389,954 +21461,259 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
-    }
-  ],
-  "Warm-Up Tunnel": [
-    {
-      "name": "Sandshrew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kangaskhan",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandshrew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kangaskhan",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandshrew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kangaskhan",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandshrew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kangaskhan",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blissey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandshrew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kangaskhan",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandshrew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kangaskhan",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandshrew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kangaskhan",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandshrew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kangaskhan",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Sandshrew",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cubone",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Kangaskhan",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Torkoal",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    }
-  ],
-  "Watchtower Ruins": [
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bounsweet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Machop",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snorunt",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Snover",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Electrike",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Grubbin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pidove",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Cherubi",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skwovet",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Golett",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Oddish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ralts",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shuckle",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Gastly",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Duskull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Drifloon",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Woobat",
-      "games": [
-        "sw",
-        "sh"
-      ]
     },
     {
-      "name": "Noibat",
+      "name": "Avalugg",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Woobat",
+      "name": "Claydol",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Noibat",
+      "name": "Cryogonal",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Noibat",
+      "name": "Vanillish",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Woobat",
+      "name": "Absol",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Woobat",
+      "name": "Dubwool",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Noibat",
+      "name": "Golurk",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Woobat",
+      "name": "Swablu",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Noibat",
+      "name": "Hattrem",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Woobat",
+      "name": "Mimikyu",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Noibat",
+      "name": "Araquanid",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Woobat",
+      "name": "Magmar",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Noibat",
+      "name": "Druddigon",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Woobat",
+      "name": "Heatmor",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Noibat",
+      "name": "Durant",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Noibat",
+      "name": "Electabuzz",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Woobat",
+      "name": "Galvantula",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -37346,6 +21723,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -37353,6 +21745,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -37360,41 +21766,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -37402,48 +21787,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -37451,27 +21801,14 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -37479,48 +21816,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -37528,41 +21830,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Blipbug",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Happiny",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -37570,6 +21844,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -37577,6 +21857,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -37584,6 +21870,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -37591,6 +21883,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -37598,6 +21894,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -37605,6 +21905,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -37612,6 +21916,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -37619,714 +21927,146 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
       "name": "Tauros",
       "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
+        "sh",
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Miltank",
       "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
+        "sh",
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Scyther",
       "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
+        "sh",
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Pinsir",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Heracross",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Chansey",
       "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
+        "sh",
         "sw"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pinsir",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Heracross",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Inkay",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pinsir",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Heracross",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pinsir",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Heracross",
-      "games": [
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Blissey",
       "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Blissey",
-      "games": [
+        "sh",
         "sw"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pinsir",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Heracross",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Silicobra",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Silicobra",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pinsir",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Heracross",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pinsir",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Heracross",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Fomantis",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Fomantis",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pinsir",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Heracross",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Lillipup",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Shinx",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Tauros",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Miltank",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Scyther",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Pinsir",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Heracross",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -38334,6 +22074,447 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Stepping-Stone Sea": [
+    {
+      "name": "Exeggcute",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Shaking Trees",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Blipbug",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Happiny",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Wingull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Tentacool",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Frillish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Mantyke",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Sandstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Skrelp",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Clauncher",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Gyarados",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Dragalge",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Clawitzer",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Tentacruel",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Jellicent",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Drifloon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Pelipper",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Fletchinder",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Chinchou",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Lanturn",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
+      ]
+    },
+    {
+      "name": "Magikarp",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Wishiwashi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
+      ]
+    },
+    {
+      "name": "Applin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Flapple",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Appletun",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Chansey",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Blissey",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -38343,6 +22524,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -38350,6 +22538,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -38357,6 +22552,15 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Surfing",
+        "Walking - Overworld"
       ]
     },
     {
@@ -38364,6 +22568,15 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Intense Sun",
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -38371,6 +22584,18 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Heavy Fog",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -38378,6 +22603,18 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Thunderstorm",
+        "Snowstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -38385,6 +22622,17 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Heavy Fog",
+        "Raining",
+        "Snowing",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -38392,20 +22640,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -38413,6 +22653,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -38420,6 +22667,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -38427,20 +22680,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -38448,13 +22694,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -38462,27 +22707,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -38490,6 +22727,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -38497,6 +22740,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -38504,13 +22754,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -38518,53 +22767,39 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Delibird",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Vulpix",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Growlithe",
       "games": [
         "sh"
-      ]
-    },
-    {
-      "name": "Baltoy",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pancham",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -38572,20 +22807,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -38593,13 +22821,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -38607,6 +22834,21 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
       ]
     },
     {
@@ -38614,6 +22856,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -38621,20 +22876,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
       ]
     },
     {
@@ -38642,132 +22897,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Remoraid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Remoraid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Remoraid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Remoraid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing",
+        "Super Rod"
       ]
     },
     {
@@ -38775,48 +22917,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Frillish",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Remoraid",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -38824,48 +22930,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Remoraid",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Magikarp",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Goldeen",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Remoraid",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -38873,55 +22943,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Klink",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -38929,32 +22954,41 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Lotad",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
       "name": "Seedot",
       "games": [
         "sw"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -38962,62 +22996,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Natu",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Krabby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tympole",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -39025,20 +23009,29 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
-    },
+    }
+  ],
+  "Watchtower Ruins": [
     {
-      "name": "Bunnelby",
+      "name": "Snover",
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -39046,6 +23039,151 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Duskull",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm",
+        "Normal Weather"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Drifloon",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Snowing",
+        "Intense Sun",
+        "Overcast",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Golett",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bounsweet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Pidove",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Normal Weather",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Machop",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Gastly",
+      "games": [
+        "sh",
+        "sw"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Snowstorm",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Purrloin",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog",
+        "Snowstorm",
+        "Raining",
+        "Sandstorm",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -39053,60 +23191,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Vanillite",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dwebble",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Vulpix",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Growlithe",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Bunnelby",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Purrloin",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wooper",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -39114,6 +23204,52 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Raining"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Dwebble",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Vulpix",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Growlithe",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -39121,13 +23257,234 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
-      "name": "Tympole",
+      "name": "Grubbin",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking"
+      ]
+    },
+    {
+      "name": "Cherubi",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Skwovet",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
+      ]
+    },
+    {
+      "name": "Delibird",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Snowing"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Oddish",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Ralts",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Shuckle",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Sandstorm",
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Woobat",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Noibat",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    }
+  ],
+  "Tunnel to the Top": [
+    {
+      "name": "Zubat",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Carbink",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Snorunt",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Bagon",
+      "games": [
+        "sw"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Gible",
+      "games": [
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Clefairy",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Audino",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ],
@@ -39137,6 +23494,22 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -39144,6 +23517,22 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather",
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking",
+        "Walking - Overworld"
       ]
     },
     {
@@ -39151,6 +23540,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -39158,6 +23553,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "All Weather"
+      ],
+      "encounterMethods": [
+        "Walking"
       ]
     },
     {
@@ -39165,6 +23566,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -39172,6 +23587,20 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -39179,18 +23608,60 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
       "name": "Skrelp",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
       "name": "Clauncher",
       "games": [
         "sw"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -39198,91 +23669,60 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
       "name": "Dragalge",
       "games": [
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
       "name": "Clawitzer",
       "games": [
         "sw"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -39290,25 +23730,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -39316,39 +23743,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Overcast",
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -39356,65 +23757,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Jellicent",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -39422,162 +23770,13 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Raining",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -39585,65 +23784,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Wingull",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Tentacool",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Mantyke",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Pelipper",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Intense Sun"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -39651,25 +23797,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Skrelp",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clauncher",
-      "games": [
-        "sw"
-      ]
-    },
-    {
-      "name": "Gyarados",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -39677,18 +23810,12 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Dragalge",
-      "games": [
-        "sh"
-      ]
-    },
-    {
-      "name": "Clawitzer",
-      "games": [
-        "sw"
+      ],
+      "weatherTypes": [
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Surfing"
       ]
     },
     {
@@ -39696,6 +23823,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -39703,6 +23834,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -39710,6 +23845,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Super Rod"
       ]
     },
     {
@@ -39717,6 +23856,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -39724,20 +23867,10 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [],
+      "encounterMethods": [
+        "Shaking Trees"
       ]
     },
     {
@@ -39745,62 +23878,19 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -39808,104 +23898,98 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
-    },
+    }
+  ],
+  "Warm-Up Tunnel": [
     {
-      "name": "Ditto",
+      "name": "Sandshrew",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Exeggcute",
+      "name": "Cubone",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Chansey",
+      "name": "Kangaskhan",
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
-      "name": "Ditto",
+      "name": "Torkoal",
       "games": [
         "sw",
         "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Chansey",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Ditto",
-      "games": [
-        "sw",
-        "sh"
-      ]
-    },
-    {
-      "name": "Exeggcute",
-      "games": [
-        "sw",
-        "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Heavy Fog",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     },
     {
@@ -39913,6 +23997,32 @@ const pokemonByLocation = {
       "games": [
         "sw",
         "sh"
+      ],
+      "weatherTypes": [
+        "Snowstorm",
+        "Normal Weather",
+        "Overcast",
+        "Raining",
+        "Sandstorm",
+        "Snowing",
+        "Intense Sun",
+        "Thunderstorm"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
+      ]
+    },
+    {
+      "name": "Blissey",
+      "games": [
+        "sw",
+        "sh"
+      ],
+      "weatherTypes": [
+        "Heavy Fog"
+      ],
+      "encounterMethods": [
+        "Walking - Overworld"
       ]
     }
   ]

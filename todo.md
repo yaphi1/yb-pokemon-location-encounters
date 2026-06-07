@@ -1,2 +1,1 @@
-- account for weatherTypes[] (e.g. snowstorm, normal) and encounterMethods[] (e.g. walking, fishing, shaking tree)
-- deduplicate pokemon
+- add dropdowns to filter by game, weatherType, and encounterMethod

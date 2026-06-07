@@ -21,8 +21,10 @@
       const list = pokemonByLocation[location] || [];
       list.forEach(pokemon => {
         const li = document.createElement('li');
-        const games = pokemon.games && pokemon.games.length ? ` (${pokemon.games.join(', ')})` : '';
-        li.textContent = pokemon.name + games;
+        const games = pokemon.games.join(', ');
+        const weatherTypes = pokemon.weatherTypes.join(', ');
+        const encounterMethods = pokemon.encounterMethods.join(', ');
+        li.textContent = `${pokemon.name} | ${games} | ${weatherTypes} | ${encounterMethods}`;
         ul.appendChild(li);
       });
 
