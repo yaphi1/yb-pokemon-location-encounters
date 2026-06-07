@@ -1,1 +1,1 @@
-- update styles
+- add readme, make repo, and deploy
