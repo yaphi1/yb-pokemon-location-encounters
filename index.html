@@ -6,31 +6,118 @@
   <title>Pokemon Location Spinner</title>
 </head>
 <body>
+  <div id="filters">
+    <label>
+      View:
+      <select id="view-filter">
+        <option value="detailed" selected>Detailed</option>
+        <option value="names-only">Names Only</option>
+      </select>
+    </label>
+    <label>
+      Game:
+      <select id="game-filter">
+        <option value="">Any</option>
+      </select>
+    </label>
+    <label>
+      Weather:
+      <select id="weather-filter">
+        <option value="">Any</option>
+      </select>
+    </label>
+    <label>
+      Encounter:
+      <select id="encounter-filter">
+        <option value="">Any</option>
+      </select>
+    </label>
+  </div>
   <div id="output"></div>
   <script src="galarLocationEncounters.js"></script>
   <script>
     const outputContainer = document.getElementById('output');
+    const viewFilter = document.getElementById('view-filter');
+    const gameFilter = document.getElementById('game-filter');
+    const weatherFilter = document.getElementById('weather-filter');
+    const encounterFilter = document.getElementById('encounter-filter');
 
-    Object.keys(pokemonByLocation).forEach(location => {
-      const details = document.createElement('details');
-      const summary = document.createElement('summary');
-      summary.textContent = location;
-      details.appendChild(summary);
+    const allGames = new Set();
+    const allWeatherTypes = new Set();
+    const allEncounterMethods = new Set();
 
-      const ul = document.createElement('ul');
-      const list = pokemonByLocation[location] || [];
-      list.forEach(pokemon => {
-        const li = document.createElement('li');
-        const games = pokemon.games.join(', ');
-        const weatherTypes = pokemon.weatherTypes.join(', ');
-        const encounterMethods = pokemon.encounterMethods.join(', ');
-        li.textContent = `${pokemon.name} | ${games} | ${weatherTypes} | ${encounterMethods}`;
-        ul.appendChild(li);
-      });
+    const displayLabelMap = {
+      sw: 'Sword',
+      sh: 'Shield',
+      Walking: 'Walking - grass or caves',
+      'Walking - Overworld': 'Walking - visible in overworld'
+    };
 
-      details.appendChild(ul);
-      outputContainer.appendChild(details);
+    Object.values(pokemonByLocation).flat().forEach(pokemon => {
+      pokemon.games.forEach(game => allGames.add(game));
+      pokemon.weatherTypes.forEach(weather => allWeatherTypes.add(weather));
+      pokemon.encounterMethods.forEach(method => allEncounterMethods.add(method));
     });
+
+    function addOptions(select, values) {
+      values.sort().forEach(value => {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = displayLabelMap[value] || value;
+        select.appendChild(option);
+      });
+    }
+
+    addOptions(gameFilter, Array.from(allGames));
+    addOptions(weatherFilter, Array.from(allWeatherTypes));
+    addOptions(encounterFilter, Array.from(allEncounterMethods));
+
+    function matchesFilter(pokemon) {
+      return (
+        (gameFilter.value === '' || pokemon.games.includes(gameFilter.value)) &&
+        (weatherFilter.value === '' || pokemon.weatherTypes.includes(weatherFilter.value)) &&
+        (encounterFilter.value === '' || pokemon.encounterMethods.includes(encounterFilter.value))
+      );
+    }
+
+    function renderOutput() {
+      outputContainer.innerHTML = '';
+
+      Object.entries(pokemonByLocation).forEach(([location, pokemonList]) => {
+        const filteredList = (pokemonList || []).filter(matchesFilter);
+        if (!filteredList.length) {
+          return;
+        }
+
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = location;
+        details.appendChild(summary);
+
+        const ul = document.createElement('ul');
+        filteredList.forEach(pokemon => {
+          const li = document.createElement('li');
+          if (viewFilter.value === 'names-only') {
+            li.textContent = pokemon.name;
+          } else {
+            const games = pokemon.games.join(', ');
+            const weatherTypes = pokemon.weatherTypes.join(', ');
+            const encounterMethods = pokemon.encounterMethods.join(', ');
+            li.textContent = `${pokemon.name} | ${games} | ${weatherTypes} | ${encounterMethods}`;
+          }
+          ul.appendChild(li);
+        });
+
+        details.appendChild(ul);
+        outputContainer.appendChild(details);
+      });
+    }
+
+    [viewFilter, gameFilter, weatherFilter, encounterFilter].forEach(select => {
+      select.addEventListener('change', renderOutput);
+    });
+
+    renderOutput();
   </script>
 </body>
 </html>

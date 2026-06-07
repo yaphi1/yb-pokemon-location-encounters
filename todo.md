@@ -1,1 +1,1 @@
-- add dropdowns to filter by game, weatherType, and encounterMethod
+- update styles
