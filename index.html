@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pokemon Location Spinner</title>
+  <title>Pokemon Location Encounters</title>
   <style>
     :root {
       color-scheme: light;
@@ -33,10 +33,15 @@
     body {
       padding: 32px;
     }
+
+    a {
+      color: #0098db;
+    }
     
     .page-title,
     #filters,
-    #output {
+    #output,
+    footer {
       width: min(1120px, calc(100% - 48px));
       margin: 0 auto;
     }
@@ -187,6 +192,10 @@
       transform: none;
     }
 
+    footer {
+      padding: 20px 0px;
+    }
+
     @media (max-width: 720px) {
       body {
         padding: 20px;
@@ -232,6 +241,9 @@
     </label>
   </div>
   <div id="output"></div>
+  <footer>
+    Code can be found at <a href="https://github.com/yaphi1/yb-pokemon-location-encounters">https://github.com/yaphi1/yb-pokemon-location-encounters</a>
+  </footer>
   <script src="galarLocationEncounters.js"></script>
   <script>
     const outputContainer = document.getElementById('output');
